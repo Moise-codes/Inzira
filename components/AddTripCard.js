@@ -1,11 +1,13 @@
 import React, { useRef, useEffect } from 'react';
 import { View, TouchableOpacity, Text } from 'react-native';
 import { GooglePlacesAutocomplete } from 'react-native-google-places-autocomplete';
-import { GOOGLE_MAPS_APIKEY } from "@env";
 import tw from 'twrnc';
 import { useDispatch, useSelector } from 'react-redux';
 import { setOrigin, setDestination, setTripInfo, setAddTripFlag } from '../reducers/navSlice';
 import Toast from 'react-native-toast-message';
+import { useLang } from '../LanguageContext';
+
+const GOOGLE_MAPS_APIKEY = process.env.EXPO_PUBLIC_GOOGLE_MAPS_APIKEY ?? '';
 
 // Default coordinates
 const DEFAULT_LATITUDE = 37.78825;
@@ -17,6 +19,7 @@ const DEFAULT_DESTINATION = {"lat": -37.8117996, "lng": 144.9694696}
 const AddTripCard = () => {
   const { origin, destination, tripInfo, addTripFlag } = useSelector((state) => state.nav);
   const dispatch = useDispatch();
+  const { t } = useLang();
 
   const originTextRef = useRef(null);
   const destinationTextRef = useRef(null);
@@ -52,8 +55,8 @@ const AddTripCard = () => {
 
     Toast.show({
       type: 'success',
-      text1: 'Log book entry added successfully',
-      text2: 'Manual logbook entry has been added. 🤖️',
+      text1: t('tripAdded'),
+      text2: t('tripAddedMsg'),
       text1Style: { fontSize: 16 },
       text2Style: { fontSize: 13 },
       position: 'top',
@@ -63,16 +66,17 @@ const AddTripCard = () => {
 
   return (
     <View>
-      <Text style={tw`text-center pt-3 text-5`}>add business trip</Text>
+      <Text style={tw`text-center pt-3 text-5`}>{t('addBusinessTrip')}</Text>
       <View style={tw`ml-5 mr-5 mt-3`}>
         <GooglePlacesAutocomplete
           ref={originTextRef}
+          predefinedPlaces={[]}
           styles={{
             container: {
               flex: 0,
             },
           }}
-          placeholder='From ?'
+          placeholder={t('from')}
           fetchDetails={true}
           onPress={(data, details = null) => {
             dispatch(setOrigin(details.geometry.location));
@@ -89,12 +93,13 @@ const AddTripCard = () => {
       <View style={tw`ml-5 mr-5 mt-3`}>
         <GooglePlacesAutocomplete
           ref={destinationTextRef}
+          predefinedPlaces={[]}
           styles={{
             container: {
               flex: 0,
             },
           }}
-          placeholder='To ?'
+          placeholder={t('to')}
           fetchDetails={true}
           onPress={(data, details = null) => {
             dispatch(setDestination(details.geometry.location));
@@ -111,13 +116,13 @@ const AddTripCard = () => {
       <View style={tw`flex-row pl-5 pr-5 pt-3 pb-3 mt-5 bg-white`}>
         <View style={tw`bg-blue-400 rounded-3xl mr-2 flex-1`}>
           <Text style={tw`py-1 text-4 text-white text-center`}>
-            distance : {tripInfo.distance} km
+            {t('distance')}: {tripInfo.distance} km
           </Text>
         </View>
 
         <View style={tw`bg-green-400 rounded-3xl flex-1`}>
           <Text style={tw`py-1 text-4 text-white text-center`}>
-            time : {tripInfo.trip_time}
+            {t('time')}: {tripInfo.trip_time}
           </Text>
         </View>
       </View>
@@ -128,7 +133,7 @@ const AddTripCard = () => {
         disabled={!addTripFlag}
       >
         <Text style={tw`text-center text-white text-xl`}>
-          Add Trip
+          {t('addTrip')}
         </Text>
       </TouchableOpacity>
     </View>

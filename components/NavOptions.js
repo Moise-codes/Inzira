@@ -4,25 +4,27 @@ import tw from 'twrnc'
 import { Icon } from '@rneui/themed';
 import { NavigationContainer, useNavigation } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { useLang } from '../LanguageContext'
 
-const data = [
-    { 
+const NavOptions = () => {
+  const { t } = useLang()
+  const data = [
+    {
       id: "100",
-      title: "Log book",
-      image: require('../assets/map_xtriplog.png'),//"https://links.papareact.com/3pn",
+      titleKey: "logbook",
+      image: require('../assets/map_inzira.png'),
       screen: "LogbookScreen"
     },
-    { 
+    {
       id: "200",
-      title: "Expense",
-      image: require('../assets/expense_xtriplog.png'),//"https://links.papareact.com/28w",
+      titleKey: "expense",
+      image: require('../assets/expense_inzira.png'),
       screen: "ExpenseTrackerScreen"
     }
-]
-const NavOptions = () => {
+  ]
 
   const navigation = useNavigation()
-  
+
   return (
     <FlatList
       data={data}
@@ -33,16 +35,16 @@ const NavOptions = () => {
           <View>
             <Image
               style={{width: 150, height: 150, resizeMode: 'contain'}}
-              source={item.image}  //source={{uri: item.image}}
+              source={item.image}
             />
-            <Text style={tw`mt-2 text-lg font-semibold pl-6`}>{item.title}</Text>
+            <Text style={tw`mt-2 text-lg font-semibold pl-6`}>{t(item.titleKey)}</Text>
             <Icon
               style={tw`p-2 bg-black rounded-full w-10 mt-4 ml-6`}
               name="arrowright" color="white" type="antdesign"
             />
           </View>
         </TouchableOpacity>
-      )}  
+      )}
     />
   )
 }

@@ -8,6 +8,7 @@ import LogbookScreen from './screens/LogbookScreen';
 import ManualLog from './screens/ManualLog';
 import { Provider } from 'react-redux';
 import { store } from './store'
+import { LanguageProvider } from './LanguageContext';
 import Toast from 'react-native-toast-message';
 import * as Location from 'expo-location';
 
@@ -128,6 +129,7 @@ export default function App() {
 
   return (
     <Provider store={store}>
+      <LanguageProvider>
       <NavigationContainer>
         <SafeAreaProvider>
           <KeyboardAvoidingView 
@@ -143,6 +145,7 @@ export default function App() {
         </SafeAreaProvider>
         <Toast />
       </NavigationContainer>
+      </LanguageProvider>
     </Provider>
   );
 }

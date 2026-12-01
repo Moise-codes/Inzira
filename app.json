@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "xtriplog-app",
-    "slug": "xtriplog-app",
+    "name": "Inzira",
+    "slug": "inzira-app",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -16,21 +16,33 @@
     ],
     "ios": {
       "supportsTablet": true,
+      "bundleIdentifier": "rw.inzira.app",
       "infoPlist": {
         "UIBackgroundModes": [
           "location",
           "fetch"
         ],
-        "NSLocationWhenInUseUsageDescription": "text",
-        "NSLocationAlwaysAndWhenInUseUsageDescription": "text",
-        "NSLocationAlwaysUsageDescription": "text"
+        "NSLocationWhenInUseUsageDescription": "Inzira uses your location to record trips, distance and expense mileage while you are driving or riding.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "Inzira can keep recording a trip in the background after you start a journey, so your mileage log stays complete.",
+        "NSLocationAlwaysUsageDescription": "Inzira uses background location only while a trip recording session is active."
       }
     },
     "android": {
+      "package": "rw.inzira.app",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
-      }
+      },
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION",
+        "FOREGROUND_SERVICE",
+        "FOREGROUND_SERVICE_LOCATION",
+        "POST_NOTIFICATIONS",
+        "INTERNET",
+        "ACCESS_NETWORK_STATE"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"

@@ -4,8 +4,9 @@ import MapView, { Marker, PROVIDER_GOOGLE } from 'react-native-maps';
 import tw from 'twrnc';
 import { useDispatch, useSelector } from 'react-redux';
 import MapViewDirections from 'react-native-maps-directions';
-import { GOOGLE_MAPS_APIKEY } from "@env";
 import { setTripInfo } from '../reducers/navSlice';
+
+const GOOGLE_MAPS_APIKEY = process.env.EXPO_PUBLIC_GOOGLE_MAPS_APIKEY ?? '';
 
 export default function Map() {
   const { origin, destination, addTripFlag } = useSelector((state) => state.nav);
